@@ -4,8 +4,11 @@ public class SIAKAD04 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-       
-        int[][] nilai = new int[4][3];
+        System.out.print("Masukkan jumlah mahasiswa: ");
+        int jumlahMhs = sc.nextInt();
+        System.out.print("Masukkan jumlah mata kuliah: ");
+        int jumlahMatkul = sc.nextInt();
+        int[][] nilai = new int[jumlahMhs][jumlahMatkul];
 
         for (int i = 0; i < nilai.length; i++) {
             System.out.println("Input nilai mahasiswa ke-" + (i + 1));
@@ -17,21 +20,21 @@ public class SIAKAD04 {
                 totalPerSiswa += nilai[i][j];
             }
 
-            System.out.println("Nilai rata-rata: " + totalPerSiswa / 3);
+            System.out.println("Nilai rata-rata: " + totalPerSiswa / jumlahMatkul);
 
         }
 
         System.out.println("\n==============================");
         System.out.println("Rata-rata Nilai setiap Mata kuliah:");
 
-        for (int j = 0; j < 3; j++) {
+        for (int j = 0; j < jumlahMatkul; j++) {
             double totalPerMatkul = 0;
 
-            for (int i = 0; i < 4 ; i++) {
+            for (int i = 0; i < jumlahMhs; i++) {
                 totalPerMatkul += nilai[i][j];
             }
 
-            System.out.println("Mata Kuliah " + (j + 1) + ": " + totalPerMatkul / 4);
+            System.out.println("Mata Kuliah " + (j + 1) + ": " + totalPerMatkul / jumlahMhs);
         }
     }
 }
